@@ -138,6 +138,12 @@
 
     .ingress span { display: block; }
 
+    .ingress span.etter {
+      display: inline;
+      text-decoration: underline;
+      text-underline-offset: 0.15em;
+    }
+
     .stress {
       font-weight: 700;
       text-decoration: underline;
@@ -145,6 +151,9 @@
     }
 
     .pill {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
       align-self: flex-start;
       margin-top: 0.4cqw;
       padding: 0.7cqw 1.15cqw 0.6cqw;
@@ -154,10 +163,26 @@
       font-weight: 700;
       line-height: 1;
       border-radius: 999px;
-      transition: transform 0.2s ease, background 0.2s ease;
     }
 
-    .slide:hover .pill { transform: translateY(-2px); background: #2a2a2a; }
+    .pill::after {
+      content: "";
+      position: absolute;
+      top: -50%;
+      bottom: -50%;
+      left: 0;
+      width: 55%;
+      background: linear-gradient(100deg, transparent, rgba(110, 181, 167, 0.72), transparent);
+      transform: translateX(-220%) skewX(-18deg);
+      pointer-events: none;
+    }
+
+    .slide:hover .pill::after { animation: sweep 0.7s ease; }
+
+    @keyframes sweep {
+      from { transform: translateX(-220%) skewX(-18deg); }
+      to { transform: translateX(320%) skewX(-18deg); }
+    }
 
     .panel {
       display: flex;
@@ -284,6 +309,7 @@
       h2 { font-size: 19px; max-width: 14em; }
       .ingress { font-size: 12.5px; line-height: 1.4; }
       .ingress span { display: inline; }
+      .ingress .etter { display: inline; }
       .ingress span.stress { display: block; }
       .pill { margin-top: 2px; padding: 9px 13px 8px; font-size: 12px; }
 
@@ -334,8 +360,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .pill { transition: none; }
-      .slide:hover .pill { transform: none; }
+      .slide:hover .pill::after { animation: none; }
     }
   </style>
 </head>
@@ -356,7 +381,7 @@
       <div class="copy">
         <p class="eyebrow">Forhåndssalg</p>
         <h2>Utsolgt nå – forhåndsbestill i dag</h2>
-        <p class="ingress"><span>Forhåndsbestill ditt drømmebad i dag, velger du Klarna faktura, </span><span>kan du betale først 30 dager etter at du mottar badet.</span><span class="stress">Begrenset antall.</span></p>
+        <p class="ingress"><span>Forhåndsbestill ditt drømmebad i dag, velger du Klarna faktura, kan du betale først 30 dager <span class="etter">etter</span> at du mottar badet.</span><span class="stress">Begrenset antall.</span></p>
         <span class="pill">Forhåndsbestill ditt boblebad her</span>
       </div>
       <div class="panel">
@@ -409,7 +434,7 @@
         <div class="copy">
           <p class="eyebrow">Forhåndssalg</p>
           <h2>Utsolgt nå – forhåndsbestill i dag</h2>
-          <p class="ingress"><span>Forhåndsbestill ditt drømmebad i dag, velger du Klarna faktura, </span><span>kan du betale først 30 dager etter at du mottar badet.</span><span class="stress">Begrenset antall.</span></p>
+          <p class="ingress"><span>Forhåndsbestill ditt drømmebad i dag, velger du Klarna faktura, kan du betale først 30 dager <span class="etter">etter</span> at du mottar badet.</span><span class="stress">Begrenset antall.</span></p>
           <span class="pill">Forhåndsbestill ditt boblebad her</span>
         </div>
         <div class="panel">
