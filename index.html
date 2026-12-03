@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Karusell — Mspa</title>
+  <meta name="robots" content="noindex">
+  <style>
+    @font-face {
+      font-family: Gotham;
+      font-style: normal;
+      font-weight: 500;
+      font-display: swap;
+      src: url("https://mspa.no/wp-content/uploads/2025/03/GothamMedium.ttf") format("truetype");
+    }
+    @font-face {
+      font-family: Gotham;
+      font-style: normal;
+      font-weight: 700;
+      font-display: swap;
+      src: url("https://mspa.no/wp-content/uploads/2025/03/GothamBold.ttf") format("truetype");
+    }
+    @font-face {
+      font-family: Gotham;
+      font-style: normal;
+      font-weight: 900;
+      font-display: swap;
+      src: url("https://mspa.no/wp-content/uploads/2025/03/GothamBlack.ttf") format("truetype");
+    }
+
+    :root {
+      --beige: #ece4e1;
+      --navy: #192a3d;
+      --ink: #141414;
+      --s0: #6eb5a7;
+      --s1: #43706f;
+      --s2: #255157;
+      --s3: #74b4b4;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #fff;
+      color: var(--ink);
+      font-family: Gotham, "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-weight: 500;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .top {
+      background: var(--navy);
+      color: #fff;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      line-height: 40px;
+    }
+
+    .head {
+      display: flex;
+      align-items: center;
+      height: 74px;
+      padding: 0 28px;
+    }
+
+    .logo { height: 42px; width: auto; }
+
+    .stage {
+      container-type: inline-size;
+      position: relative;
+      background: #ddd;
+    }
+
+    .arrow {
+      position: absolute;
+      z-index: 2;
+      top: 50%;
+      width: 32px;
+      height: 33px;
+      margin-top: -16px;
+      background: #000;
+      color: #fff;
+      pointer-events: none;
+    }
+
+    .arrow svg { display: block; width: 32px; height: 33px; }
+    .arrow.prev { left: 14px; }
+    .arrow.next { right: 14px; }
+
+    .slide {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      width: 100%;
+      aspect-ratio: 1920 / 600;
+      background: #fff;
+      color: var(--ink);
+      overflow: hidden;
+    }
+
+    .copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.7cqw;
+      min-width: 0;
+      padding: 28px 36px 28px 76px;
+      background: var(--beige);
+    }
+
+    .eyebrow {
+      margin: 0;
+      font-size: 0.72cqw;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin: 0;
+      max-width: 11em;
+      font-size: 2.35cqw;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 0.98;
+    }
+
+    .ingress {
+      margin: 0;
+      max-width: 28em;
+      font-size: 1.05cqw;
+      line-height: 1.35;
+    }
+
+    .ingress span { display: block; }
+
+    .pill {
+      align-self: flex-start;
+      margin-top: 0.4cqw;
+      padding: 0.7cqw 1.15cqw 0.6cqw;
+      background: #141414;
+      color: #fff;
+      font-size: 0.85cqw;
+      font-weight: 700;
+      line-height: 1;
+      border-radius: 999px;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .slide:hover .pill { transform: translateY(-2px); background: #2a2a2a; }
+
+    .panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 1.15cqw;
+      min-width: 0;
+      padding: 28px 76px 28px 28px;
+    }
+
+    .here {
+      margin: 0;
+      font-size: 0.78cqw;
+      font-weight: 700;
+    }
+
+    .bar {
+      display: flex;
+      align-items: stretch;
+      height: 2.7cqw;
+      color: #fff;
+      font-size: 1.15cqw;
+      font-weight: 700;
+    }
+
+    .seg {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 1;
+      background: var(--c);
+    }
+
+    .seg:first-child { border-radius: 999px 0 0 999px; }
+
+    .tip {
+      width: 0;
+      height: 0;
+      border-top: 1.35cqw solid transparent;
+      border-bottom: 1.35cqw solid transparent;
+      border-left: 0.7cqw solid var(--s3);
+    }
+
+    .peak {
+      position: absolute;
+      left: 50%;
+      bottom: -0.55cqw;
+      width: 0.9cqw;
+      height: 0.55cqw;
+      transform: translateX(-50%);
+      background: var(--s0);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.6cqw;
+    }
+
+    .step { min-width: 0; text-align: center; }
+
+    .mark {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 2cqw;
+    }
+
+    .mark img { height: 1.9cqw; width: auto; }
+
+    .word {
+      font-size: 1.05cqw;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+
+    .name {
+      display: block;
+      margin-top: 0.35cqw;
+      font-size: 0.75cqw;
+      font-weight: 700;
+    }
+
+    .fact {
+      display: block;
+      margin-top: 0.15cqw;
+      font-size: 0.72cqw;
+      line-height: 1.25;
+      color: #5c564f;
+    }
+
+    .line { display: none; }
+
+    .phone-wrap {
+      display: flex;
+      justify-content: center;
+      padding: 56px 20px 72px;
+      background: #f6f4f2;
+    }
+
+    .phone {
+      container-type: inline-size;
+      position: relative;
+      width: min(390px, 100%);
+    }
+
+    @container (max-width: 700px) {
+      .slide {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr;
+        aspect-ratio: 1080 / 1350;
+      }
+
+      .copy {
+        justify-content: flex-start;
+        gap: 6px;
+        padding: 16px 54px 12px;
+      }
+
+      .eyebrow { font-size: 11px; letter-spacing: 0.12em; }
+      h2 { font-size: 22px; max-width: 14em; }
+      .ingress { font-size: 14px; }
+      .ingress span { display: inline; }
+      .pill { margin-top: 2px; padding: 11px 14px 10px; font-size: 13px; }
+
+      .panel {
+        justify-content: flex-start;
+        gap: 0;
+        padding: 4px 54px 12px;
+      }
+
+      .here { display: none; }
+      .bar, .tip, .fact { display: none; }
+
+      .steps {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+
+      .step {
+        display: grid;
+        grid-template-columns: 36px 1fr;
+        grid-template-areas:
+          "mark name"
+          "mark line";
+        column-gap: 12px;
+        row-gap: 2px;
+        align-items: center;
+        padding: 7px 0;
+        border-top: 1px solid rgba(20, 20, 20, 0.1);
+        text-align: left;
+      }
+
+      .mark { grid-area: mark; height: auto; justify-content: flex-start; }
+      .mark img { height: 28px; }
+      .word { font-size: 13px; }
+      .name { grid-area: name; margin: 0; font-size: 15px; }
+      .line {
+        display: block;
+        grid-area: line;
+        font-size: 12.5px;
+        line-height: 1.3;
+        color: #3c3834;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .head { height: 64px; padding: 0 16px; }
+      .phone-wrap { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .pill { transition: none; }
+      .slide:hover .pill { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top">NORGES MEST SOLGTE BOBLEBAD</div>
+  <header class="head">
+    <img class="logo" src="logo.png" alt="Mspa">
+  </header>
+
+  <div class="stage">
+    <span class="arrow prev" aria-hidden="true">
+      <svg viewBox="0 0 32 33"><path d="M19 9 L12 16.5 L19 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </span>
+    <span class="arrow next" aria-hidden="true">
+      <svg viewBox="0 0 32 33"><path d="M13 9 L20 16.5 L13 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </span>
+    <a class="slide" href="https://mspa.no/produkter/nyheter-mspa/">
+      <div class="copy">
+        <p class="eyebrow">Forhåndssalg</p>
+        <h2>Utsolgt nå – forhåndsbestill i dag</h2>
+        <p class="ingress"><span>Forhåndsbestill ditt drømmebad i dag, velger du Klarna </span><span>kan du betale først 30 dager etter at du mottar badet.</span></p>
+        <span class="pill">Forhåndsbestill ditt boblebad her</span>
+      </div>
+      <div class="panel">
+        <p class="here">Du er her: desember</p>
+        <div class="bar" aria-hidden="true">
+          <span class="seg" style="--c: var(--s0)">Desember<span class="peak"></span></span>
+          <span class="seg" style="--c: var(--s1)">Januar</span>
+          <span class="seg" style="--c: var(--s2)">Feb–mars</span>
+          <span class="seg" style="--c: var(--s3)">Betaling</span>
+          <span class="tip"></span>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <span class="mark"><span class="word">Klarna.</span></span>
+            <span class="name">Bestill</span>
+            <span class="fact">0 kr nå</span>
+            <span class="line">Du betaler 0 kroner nå, og kjøpesummen blir kun reservert.</span>
+          </div>
+          <div class="step">
+            <span class="mark"><img src="timeglass.svg" alt=""></span>
+            <span class="name">Vent</span>
+            <span class="fact">Februar og mars</span>
+            <span class="line">Utsolgt nå. Badet kommer i februar eller mars.</span>
+          </div>
+          <div class="step">
+            <span class="mark"><img src="konfetti.svg" alt=""></span>
+            <span class="name">Motta</span>
+            <span class="fact">Sendes med en gang</span>
+            <span class="line">Sendes så fort det er inne. Ingen belastning før levering.</span>
+          </div>
+          <div class="step">
+            <span class="mark"><img src="betaling.svg" alt=""></span>
+            <span class="name">Betal</span>
+            <span class="fact">30 dager etter</span>
+            <span class="line">Klarna aktiveres ved levering. Forfall 30 dager etter.</span>
+          </div>
+        </div>
+      </div>
+    </a>
+  </div>
+
+  <div class="phone-wrap">
+    <div class="phone">
+      <span class="arrow prev" aria-hidden="true">
+        <svg viewBox="0 0 32 33"><path d="M19 9 L12 16.5 L19 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span class="arrow next" aria-hidden="true">
+        <svg viewBox="0 0 32 33"><path d="M13 9 L20 16.5 L13 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <a class="slide" href="https://mspa.no/produkter/nyheter-mspa/">
+        <div class="copy">
+          <p class="eyebrow">Forhåndssalg</p>
+          <h2>Utsolgt nå – forhåndsbestill i dag</h2>
+          <p class="ingress"><span>Forhåndsbestill ditt drømmebad i dag, velger du Klarna </span><span>kan du betale først 30 dager etter at du mottar badet.</span></p>
+          <span class="pill">Forhåndsbestill ditt boblebad her</span>
+        </div>
+        <div class="panel">
+          <p class="here">Du er her: desember</p>
+          <div class="bar" aria-hidden="true">
+            <span class="seg" style="--c: var(--s0)">Desember<span class="peak"></span></span>
+            <span class="seg" style="--c: var(--s1)">Januar</span>
+            <span class="seg" style="--c: var(--s2)">Feb–mars</span>
+            <span class="seg" style="--c: var(--s3)">Betaling</span>
+            <span class="tip"></span>
+          </div>
+          <div class="steps">
+            <div class="step">
+              <span class="mark"><span class="word">Klarna.</span></span>
+              <span class="name">Bestill</span>
+              <span class="fact">0 kr nå</span>
+              <span class="line">Du betaler 0 kroner nå, og kjøpesummen blir kun reservert.</span>
+            </div>
+            <div class="step">
+              <span class="mark"><img src="timeglass.svg" alt=""></span>
+              <span class="name">Vent</span>
+              <span class="fact">Februar og mars</span>
+              <span class="line">Utsolgt nå. Badet kommer i februar eller mars.</span>
+            </div>
+            <div class="step">
+              <span class="mark"><img src="konfetti.svg" alt=""></span>
+              <span class="name">Motta</span>
+              <span class="fact">Sendes med en gang</span>
+              <span class="line">Sendes så fort det er inne. Ingen belastning før levering.</span>
+            </div>
+            <div class="step">
+              <span class="mark"><img src="betaling.svg" alt=""></span>
+              <span class="name">Betal</span>
+              <span class="fact">30 dager etter</span>
+              <span class="line">Klarna aktiveres ved levering. Forfall 30 dager etter.</span>
+            </div>
+          </div>
+        </div>
+      </a>
+    </div>
+  </div>
+</body>
+</html>
